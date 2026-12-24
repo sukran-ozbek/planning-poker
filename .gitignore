@@ -1,0 +1,33 @@
+# .NET build output
+bin/
+obj/
+out/
+publish/
+
+# Test results / coverage
+TestResults/
+coverage*/
+*.trx
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.tsbuildinfo
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Secrets
+.env
+appsettings.*.local.json
+*.pfx
+
+# OS
+.DS_Store
+Thumbs.db
