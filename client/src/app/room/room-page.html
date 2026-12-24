@@ -1,0 +1,121 @@
+@switch (page()) {
+  @case ('checking') {
+    <p class="center muted">Looking for the room…</p>
+  }
+  @case ('missing') {
+    <section class="panel narrow center">
+      <h1>Room not found</h1>
+      <p class="muted">
+        The link may be wrong, or the room was closed after everyone left it for 30 minutes.
+      </p>
+      <a routerLink="/" class="btn primary">Create a new room</a>
+    </section>
+  }
+  @case ('unreachable') {
+    <section class="panel narrow center">
+      <h1>Can't reach the server</h1>
+      <p class="muted">Check your connection and reload the page.</p>
+    </section>
+  }
+  @case ('ready') {
+    @if (!joined()) {
+      <form class="panel narrow" (ngSubmit)="join()">
+        <h1>
+          Join room <span class="code">{{ id() }}</span>
+        </h1>
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          [formControl]="name"
+          maxlength="30"
+          autocomplete="nickname"
+          placeholder="e.g. Ayşe"
+          autofocus
+        />
+        @if (store.error(); as error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <button type="submit" class="btn primary" [disabled]="name.invalid || joining()">
+          {{ joining() ? 'Joining…' : 'Join' }}
+        </button>
+      </form>
+    } @else {
+      <header class="room-header">
+        <div>
+          <h1>
+            Room <span class="code">{{ id() }}</span>
+          </h1>
+          <p class="muted">Round {{ store.round() }}</p>
+        </div>
+        <div class="header-actions">
+          @switch (store.status()) {
+            @case ('reconnecting') {
+              <span class="badge warn" role="status">Reconnecting…</span>
+            }
+            @case ('disconnected') {
+              <span class="badge error" role="status">Disconnected, reload to rejoin</span>
+            }
+            @default {
+              <span class="badge ok" role="status">Live</span>
+            }
+          }
+          <button type="button" class="btn" (click)="copyLink()">
+            {{ copied() ? 'Link copied' : 'Copy invite link' }}
+          </button>
+        </div>
+      </header>
+
+      @if (store.error(); as error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <div class="room-layout">
+        <section class="panel table">
+          @if (store.result(); as result) {
+            <h2>Results</h2>
+            <app-results-panel [result]="result" />
+            <div class="actions">
+              <button type="button" class="btn primary" (click)="store.startNewRound()">
+                New round
+              </button>
+            </div>
+          } @else {
+            <h2>Pick a card</h2>
+            <app-card-deck
+              [cards]="store.deck()"
+              [selected]="store.myVote()"
+              [disabled]="!store.canVote()"
+              (picked)="store.vote($event)"
+            />
+            <div class="actions">
+              <span class="muted" aria-live="polite">
+                {{ store.votedCount() }} of {{ store.participants().length }} voted
+                @if (store.everyoneVoted()) {
+                  · everyone is ready
+                }
+              </span>
+              <button
+                type="button"
+                class="btn primary"
+                [disabled]="!store.canReveal()"
+                (click)="store.reveal()"
+              >
+                Reveal cards
+              </button>
+            </div>
+          }
+        </section>
+
+        <aside class="panel">
+          <h2>Players ({{ store.participants().length }})</h2>
+          <app-participant-list
+            [participants]="store.participants()"
+            [myId]="store.myId()"
+            [revealed]="store.isRevealed()"
+            [cards]="store.revealedCards()"
+          />
+        </aside>
+      </div>
+    }
+  }
+}

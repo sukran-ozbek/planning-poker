@@ -1,0 +1,60 @@
+.participants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.participant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface-muted);
+
+  &.me {
+    outline: 2px solid var(--primary-soft);
+  }
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.you {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.mini-card {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.75rem;
+  border-radius: 0.375rem;
+  font-weight: 700;
+  border: 2px solid var(--border);
+
+  &.voted {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  &.waiting {
+    color: var(--muted);
+    border-style: dashed;
+  }
+
+  &.revealed {
+    background: var(--surface);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
