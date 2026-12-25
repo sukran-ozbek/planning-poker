@@ -25,4 +25,5 @@ EXPOSE 8080
 COPY --from=server /app .
 COPY --from=client /client/dist/client/browser ./wwwroot
 USER $APP_UID
-ENTRYPOINT ["dotnet", "PlanningPoker.Api.dll"]
+# Hosts such as Vercel, Render and Railway pass the port in $PORT; default to 8080 elsewhere.
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_HTTP_PORTS=${PORT:-8080} exec dotnet PlanningPoker.Api.dll"]

@@ -13,6 +13,8 @@ The point of the project is the real-time part done properly: an **ASP.NET Core 
 a strongly typed client, **server-side rules** (a vote stays secret until the reveal), clean
 **disconnect and reconnect** handling, and a modern **Angular** client whose state lives in **Signals**.
 
+**Live demo:** https://planning-poker-psi-lake.vercel.app
+
 <!-- Demo GIF: two browser windows voting in the same room. Save it as docs/demo.gif and uncomment:
 ![Two browsers voting in the same room](docs/demo.gif)
 -->
